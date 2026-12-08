@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Capitals Quiz</title>
+<meta name="claude:search" content="A State Capitals quiz game with ten timed multiple-choice questions, streak bonuses and a once-per-game lifeline. Baby blue design, similar to a trivia game.">
+<style>
+  :root { --baby:#89cff0; --light:#eaf4fc; --mid:#b9e0f7; --deep:#1d4f7a; --ink:#0f3a5c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--light); color:var(--ink); font-family:"Trebuchet MS",Verdana,sans-serif; }
+  .top { background:var(--baby); padding:12px 24px; }
+  .top a { color:var(--ink); font-weight:bold; text-decoration:none; margin-right:20px; }
+  .top a:hover { text-decoration:underline; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { color:var(--deep); text-align:center; margin:10px 0 4px; }
+  .sub { text-align:center; font-style:italic; margin:0 0 20px; }
+  .panel { background:#fff; border-radius:12px; padding:22px; box-shadow:0 2px 8px rgba(29,79,122,.15); }
+  .stats { display:flex; justify-content:space-between; font-weight:bold; margin-bottom:10px; flex-wrap:wrap; gap:6px; }
+  .bar { height:10px; background:var(--mid); border-radius:6px; overflow:hidden; margin-bottom:18px; }
+  .bar div { height:100%; width:100%; background:var(--deep); transition:width .2s linear; }
+  .q { font-size:1.4rem; text-align:center; margin:10px 0 20px; }
+  .q span { color:var(--deep); }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { font:inherit; cursor:pointer; }
+  .opt { padding:14px; border:2px solid var(--baby); background:var(--light); color:var(--ink); border-radius:10px; font-size:1.05rem; }
+  .opt:hover:not(:disabled) { background:var(--mid); }
+  .opt.right { background:#c9f0d6; border-color:#3b9b5f; }
+  .opt.wrong { background:#f8d3d3; border-color:#c0504d; }
+  .opt.gone { visibility:hidden; }
+  .row { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .btn { padding:10px 18px; border:none; border-radius:8px; background:var(--deep); color:#fff; font-weight:bold; }
+  .btn:hover:not(:disabled) { background:var(--ink); }
+  .btn.alt { background:var(--baby); color:var(--ink); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .msg { text-align:center; min-height:1.5em; margin-top:14px; font-weight:bold; }
+  .center { text-align:center; }
+  .big { font-size:2.4rem; font-weight:bold; color:var(--deep); margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:480px) { .opts { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="top"><a href="montana.html">&larr; Back to Montana</a><a href="index.html">Professional site</a></div>
+<main>
+  <h1>State Capitals Quiz</h1>
+  <p class="sub">Ten questions, 15 seconds each.</p>
+
+  <div class="panel" id="start">
+    <div class="center">
+      <p>Pick the capital of each state. Correct answers earn points, with bonuses for answering fast and for streaks.</p>
+      <p>Once per game you can use <strong>50/50</strong> to remove two wrong answers.</p>
+      <p>Best score: <strong id="best">0</strong></p>
+      <div class="row"><button class="btn" id="go">Start Game</button></div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="game">
+    <div class="stats"><span id="qn">Question 1/10</span><span id="streak">Streak: 0</span><span id="score">Score: 0</span></div>
+    <div class="bar"><div id="timer"></div></div>
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+    <div class="msg" id="msg"></div>
+    <div class="row">
+      <button class="btn alt" id="bear">Use 50/50</button>
+      <button class="btn" id="next" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="end">
+    <div class="center">
+      <p>Final score</p>
+      <div class="big" id="final"></div>
+      <p id="rank"></p>
+      <p id="recap"></p>
+      <div class="row"><button class="btn" id="again">Play Again</button></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const STATES = {
+  "Alabama":"Montgomery","Alaska":"Juneau","Arizona":"Phoenix","Arkansas":"Little Rock","California":"Sacramento",
+  "Colorado":"Denver","Connecticut":"Hartford","Delaware":"Dover","Florida":"Tallahassee","Georgia":"Atlanta",
+  "Hawaii":"Honolulu","Idaho":"Boise","Illinois":"Springfield","Indiana":"Indianapolis","Iowa":"Des Moines",
+  "Kansas":"Topeka","Kentucky":"Frankfort","Louisiana":"Baton Rouge","Maine":"Augusta","Maryland":"Annapolis",
+  "Massachusetts":"Boston","Michigan":"Lansing","Minnesota":"Saint Paul","Mississippi":"Jackson","Missouri":"Jefferson City",
+  "Montana":"Helena","Nebraska":"Lincoln","Nevada":"Carson City","New Hampshire":"Concord","New Jersey":"Trenton",
+  "New Mexico":"Santa Fe","New York":"Albany","North Carolina":"Raleigh","North Dakota":"Bismarck","Ohio":"Columbus",
+  "Oklahoma":"Oklahoma City","Oregon":"Salem","Pennsylvania":"Harrisburg","Rhode Island":"Providence","South Carolina":"Columbia",
+  "South Dakota":"Pierre","Tennessee":"Nashville","Texas":"Austin","Utah":"Salt Lake City","Vermont":"Montpelier",
+  "Virginia":"Richmond","Washington":"Olympia","West Virginia":"Charleston","Wisconsin":"Madison","Wyoming":"Cheyenne"
+};
+const ROUNDS = 10, TIME = 15;
+const names = Object.keys(STATES);
+const $ = id => document.getElementById(id);
+let order, i, score, streak, right, bearUsed, tLeft, tick, locked, current;
+
+function shuffle(a){ for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; }
+function show(id){ ["start","game","end"].forEach(x => $(x).classList.toggle("hidden", x!==id)); }
+function best(){ return Number(localStorage.getItem("capitalsBest")||0); }
+
+function newGame(){
+  // Montana always shows up once
+  order = shuffle(names.filter(n => n!=="Montana")).slice(0, ROUNDS-1);
+  order.splice(Math.floor(Math.random()*ROUNDS), 0, "Montana");
+  i=0; score=0; streak=0; right=0; bearUsed=false;
+  $("bear").disabled=false;
+  show("game"); loadQuestion();
+}
+
+function loadQuestion(){
+  locked=false; current=order[i];
+  const answer=STATES[current];
+  const wrong=shuffle(names.filter(n=>n!==current).map(n=>STATES[n])).slice(0,3);
+  const options=shuffle([answer,...wrong]);
+  $("qn").textContent=`Question ${i+1}/${ROUNDS}`;
+  $("streak").textContent=`Streak: ${streak}`;
+  $("score").textContent=`Score: ${score}`;
+  $("question").innerHTML = current==="Montana"
+    ? `Hometown question: what is the capital of <span>Montana</span>?`
+    : `What is the capital of <span>${current}</span>?`;
+  $("opts").innerHTML="";
+  options.forEach(o=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.textContent=o;
+    b.onclick=()=>choose(b,o);
+    $("opts").appendChild(b);
+  });
+  $("msg").textContent="";
+  $("next").disabled=true;
+  $("next").textContent = i===ROUNDS-1 ? "See Results" : "Next";
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(tick); tLeft=TIME; $("timer").style.width="100%";
+  tick=setInterval(()=>{
+    tLeft-=0.1; $("timer").style.width=Math.max(0,tLeft/TIME*100)+"%";
+    if(tLeft<=0){ clearInterval(tick); choose(null,null); }
+  },100);
+}
+
+function choose(btn, picked){
+  if(locked) return; locked=true; clearInterval(tick);
+  const answer=STATES[current];
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===answer) b.classList.add("right");
+  });
+  if(picked===answer){
+    streak++; right++;
+    const gain = 100 + Math.round(tLeft*5) + (streak-1)*25;
+    score += gain;
+    $("msg").textContent=`Correct! +${gain} points`;
+  } else {
+    if(btn) btn.classList.add("wrong");
+    streak=0;
+    $("msg").textContent = picked===null ? `Time's up! It's ${answer}.` : `Not quite. It's ${answer}.`;
+  }
+  $("streak").textContent=`Streak: ${streak}`;
+  $("score").textContent=`Score: ${score}`;
+  $("next").disabled=false;
+}
+
+$("bear").onclick=()=>{
+  if(bearUsed||locked) return;
+  bearUsed=true; $("bear").disabled=true;
+  const answer=STATES[current];
+  const wrongs=[...document.querySelectorAll(".opt")].filter(b=>b.textContent!==answer);
+  shuffle(wrongs).slice(0,2).forEach(b=>{ b.classList.add("gone"); b.disabled=true; });
+  $("msg").textContent="Two wrong answers removed.";
+};
+
+$("next").onclick=()=>{
+  i++;
+  if(i>=ROUNDS) return finish();
+  loadQuestion();
+};
+
+function finish(){
+  show("end");
+  const prev=best();
+  if(score>prev) localStorage.setItem("capitalsBest",score);
+  $("final").textContent=score;
+  const ranks=[[1300,"Expert"],[1000,"Strong"],[600,"Solid"],[0,"Keep practicing"]];
+  $("rank").textContent="Rank: "+ranks.find(r=>score>=r[0])[1];
+  $("recap").textContent=`${right} of ${ROUNDS} correct. `+(score>prev?"New best score!":`Best score: ${prev}`);
+  $("best").textContent=best();
+}
+
+$("go").onclick=newGame; $("again").onclick=newGame;
+try{ $("best").textContent=best(); }catch(e){}
+</script>
+</body>
+</html>

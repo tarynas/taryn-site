@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taryn Searle</title>
+<meta name="claude:search" content="A personal website with an HTML resume for a Pre-Business college student. Sections cover about, education, experience, skills and honors. Baby blue Bootstrap design.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { scroll-padding-top: 70px; }
+    .hero { background: linear-gradient(135deg, #89cff0, #cfeaf9); color: #0f3a5c; padding: 110px 0 90px; }
+    .hero .lead { opacity: .9; }
+    section { padding: 70px 0; }
+    .bg-soft { background-color: #eaf4fc; }
+    .navbar-baby { background-color: #89cff0; }
+    .navbar-baby .navbar-brand, .navbar-baby .nav-link { color: #0f3a5c; font-weight: 600; }
+    .navbar-baby .nav-link:hover { color: #08263d; text-decoration: underline; }
+    .btn-baby { background-color: #1d4f7a; color: #fff; }
+    .btn-baby:hover { background-color: #0f3a5c; color: #fff; }
+    .footer-baby { background-color: #89cff0; color: #0f3a5c; }
+    .skill-baby { background-color: #b9e0f7; color: #0f3a5c; }
+    .timeline-item { border-left: 3px solid #89cff0; padding-left: 18px; margin-bottom: 26px; }
+    .badge-skill { font-size: 1rem; margin: 4px 4px 4px 0; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-baby fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#top">Taryn Searle</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resume">R&eacute;sum&eacute;</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#honors">Honors</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero text-center" id="top">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Taryn Searle</h1>
+    <p class="lead mb-4">Pre-Business student at Brigham Young University</p>
+    <a href="#resume" class="btn btn-baby btn-lg">View R&eacute;sum&eacute;</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="mb-4">About Me</h2>
+        <p class="fs-5">I'm a Pre-Business student at BYU, graduating in April 2029. I was valedictorian of my high school class and I have experience in social media work, including with the Tony Finau Foundation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume" class="bg-soft">
+  <div class="container">
+    <h2 class="text-center mb-5">R&eacute;sum&eacute;</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <h3 class="h4 border-bottom pb-2 mb-4">Education</h3>
+        <div class="timeline-item">
+          <h4 class="h5 mb-0">Brigham Young University</h4>
+          <p class="mb-1 text-muted">Pre-Business &middot; Expected graduation April 2029</p>
+        </div>
+        <div class="timeline-item">
+          <h4 class="h5 mb-0">High School Valedictorian</h4>
+          <p class="mb-1 text-muted">Graduated first in class</p>
+        </div>
+
+        <h3 class="h4 border-bottom pb-2 mb-4 mt-5">Experience</h3>
+        <div class="timeline-item">
+          <h4 class="h5 mb-0">Social Media Work</h4>
+          <p class="mb-1 text-muted">Tony Finau Foundation</p>
+          <!-- Add 2 to 3 bullet points here about what she did and any results -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="text-center mb-4">Skills</h2>
+    <div class="text-center">
+      <span class="badge skill-baby badge-skill">Social Media</span>
+      <span class="badge skill-baby badge-skill">Content Creation</span>
+      <span class="badge skill-baby badge-skill">Web Development (HTML, CSS)</span>
+      <!-- Add more skills here -->
+    </div>
+  </div>
+</section>
+
+<section id="honors" class="bg-soft">
+  <div class="container">
+    <h2 class="text-center mb-4">Honors</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <ul class="list-group">
+          <li class="list-group-item">High School Valedictorian</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-baby text-center py-4">
+  <small>&copy; 2026 Taryn Searle</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
