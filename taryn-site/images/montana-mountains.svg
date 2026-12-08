@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Illustration of the Bitterroot Mountains under a baby blue sky">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#89cff0"/><stop offset="1" stop-color="#e6f4fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#sky)"/>
+  <circle cx="700" cy="90" r="34" fill="#fff8d6"/>
+  <polygon points="0,300 0,200 120,110 200,180 300,80 420,190 520,120 640,200 760,100 900,190 900,300" fill="#7da6c4"/>
+  <polygon points="300,80 270,118 292,112 305,130 320,108 336,120" fill="#ffffff"/>
+  <polygon points="760,100 735,132 752,126 764,142 778,124 792,134" fill="#ffffff"/>
+  <polygon points="120,110 98,138 116,132 126,148 140,130" fill="#ffffff"/>
+  <polygon points="0,300 0,235 150,190 280,235 430,200 600,245 760,205 900,240 900,300" fill="#4f8aa8"/>
+  <g fill="#2f5f7c">
+    <polygon points="60,300 75,250 90,300"/><polygon points="95,300 112,240 129,300"/>
+    <polygon points="520,300 536,252 552,300"/><polygon points="560,300 578,245 596,300"/>
+    <polygon points="810,300 826,255 842,300"/>
+  </g>
+</svg>

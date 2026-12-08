@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montana | Where I'm From</title>
+<meta name="claude:search" content="A hand-styled personal page about Montana and the town of Hamilton, with a list of places to visit, a video and a data visualization. Baby blue color scheme.">
+  <link rel="stylesheet" href="css/montana.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html">&larr; Back to Taryn's professional site</a>
+    <a href="#hamilton">Hamilton</a>
+    <a href="#video">Video</a>
+    <a href="#data">Data</a>
+    <a href="capitals.html">Capitals Quiz</a>
+  </div>
+
+  <div class="hero">
+    <h1>Montana</h1>
+    <p>Where I'm from: Hamilton</p>
+    <img src="images/montana-mountains.svg" alt="Illustration of mountains at sunrise">
+  </div>
+
+  <div class="content">
+
+    <div class="card">
+      <h2>About Montana</h2>
+      <p>Montana is the fourth largest state by area but one of the least densely populated. I'm from Hamilton, in the Bitterroot Valley. This page covers some of the places in the state I'd recommend.</p>
+      <p><a href="#hamilton">Jump to my hometown, Hamilton &darr;</a></p>
+    </div>
+
+    <div class="card">
+      <h2>Places Worth Visiting</h2>
+      <ol>
+        <li>Western Montana
+          <ul>
+            <li>Bitterroot Valley and the Bitterroot Mountains</li>
+            <li>Glacier National Park and Going-to-the-Sun Road</li>
+            <li>Flathead Lake</li>
+          </ul>
+        </li>
+        <li>Southwest Montana
+          <ul>
+            <li>Yellowstone National Park (north and west entrances)</li>
+            <li>Bozeman and the Gallatin Valley</li>
+          </ul>
+        </li>
+        <li>Everything in between
+          <ul>
+            <li>Helena, the state capital</li>
+            <li>Missoula and the University of Montana</li>
+            <li>Small towns and county fairs</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card" id="hamilton">
+      <h2>Hometown: Hamilton</h2>
+      <p>Hamilton is the county seat of Ravalli County and the main town in the Bitterroot Valley, about an hour south of Missoula. It sits next to the Bitterroot River, with hiking trails close to town.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+
+    <div class="card" id="video">
+      <h2>Video</h2>
+      <div class="video-wrap">
+        <!-- TO CHANGE THE VIDEO: replace VIDEO_ID with the part after "v=" in a YouTube URL -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Montana video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card" id="data">
+      <h2>Montana in Data</h2>
+      <p>An interactive Tableau visualization.</p>
+      <div class="viz-wrap">
+        <!-- TO CHANGE THE VIZ: on Tableau Public, click Share, then Copy Embed Code, and paste it here -->
+        <div class='tableauPlaceholder' id='vizMontana' style='position: relative'>
+          <noscript><a href='#'>Tableau visualization</a></noscript>
+          <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='WORKBOOK_NAME/SHEET_NAME' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+          </object>
+        </div>
+        <script type='text/javascript' src='https://public.tableau.com/javascripts/api/viz_v1.js'></script>
+        <script type='text/javascript'>
+          var d = document.getElementById('vizMontana');
+          var v = d.getElementsByTagName('object')[0];
+          v.style.width = '100%';
+          v.style.height = '600px';
+        </script>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>State Capitals Quiz</h2>
+      <p>Try the <a href="capitals.html">state capitals quiz</a>.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <a href="index.html">Taryn Searle</a> &middot; Made for IS 201
+  </div>
+
+</body>
+</html>
