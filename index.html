@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taryn Searle</title>
-<meta name="claude:search" content="A personal website with an HTML resume for a Pre-Business college student. Sections cover about, education, experience, skills and honors. Baby blue Bootstrap design.">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { scroll-padding-top: 70px; }
-    .hero { background: linear-gradient(135deg, #89cff0, #cfeaf9); color: #0f3a5c; padding: 110px 0 90px; }
-    .hero .lead { opacity: .9; }
-    section { padding: 70px 0; }
-    .bg-soft { background-color: #eaf4fc; }
-    .navbar-baby { background-color: #89cff0; }
-    .navbar-baby .navbar-brand, .navbar-baby .nav-link { color: #0f3a5c; font-weight: 600; }
-    .navbar-baby .nav-link:hover { color: #08263d; text-decoration: underline; }
-    .btn-baby { background-color: #1d4f7a; color: #fff; }
-    .btn-baby:hover { background-color: #0f3a5c; color: #fff; }
-    .footer-baby { background-color: #89cff0; color: #0f3a5c; }
-    .skill-baby { background-color: #b9e0f7; color: #0f3a5c; }
-    .timeline-item { border-left: 3px solid #89cff0; padding-left: 18px; margin-bottom: 26px; }
-    .badge-skill { font-size: 1rem; margin: 4px 4px 4px 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taryn Searle</title>
+<meta name="claude:search" content="A personal website with an HTML resume for a college student, covering education, experience, leadership and service, and skills. Baby blue Bootstrap design.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { scroll-padding-top: 70px; color: #1d3b57; }
+  .hero { background: linear-gradient(135deg, #89cff0, #cfeaf9); color: #0f3a5c; padding: 110px 0 80px; }
+  section { padding: 60px 0; }
+  .bg-soft { background-color: #eaf4fc; }
+  .navbar-baby { background-color: #89cff0; }
+  .navbar-baby .navbar-brand, .navbar-baby .nav-link { color: #0f3a5c; font-weight: 600; }
+  .navbar-baby .nav-link:hover { color: #08263d; text-decoration: underline; }
+  .btn-baby { background-color: #1d4f7a; color: #fff; }
+  .btn-baby:hover { background-color: #0f3a5c; color: #fff; }
+  .footer-baby { background-color: #89cff0; color: #0f3a5c; }
+  .sec-title { color: #1d4f7a; border-bottom: 3px solid #89cff0; padding-bottom: 6px; margin: 36px 0 20px; font-size: 1.25rem; letter-spacing: .5px; text-transform: uppercase; }
+  .entry { margin-bottom: 22px; }
+  .entry .org { font-weight: 700; }
+  .entry .role { font-style: italic; }
+  .entry .meta { color: #4a6b85; text-align: right; }
+  .entry ul { margin: 6px 0 0; padding-left: 1.2rem; }
+  @media (max-width: 576px) { .entry .meta { text-align: left; } }
+</style>
 </head>
 <body>
 
@@ -34,7 +37,8 @@
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-<li class="nav-item"><a class="nav-link" href="montana.html">Montana</a></li><li class="nav-item"><a class="nav-link" href="capitals.html">Capitals Quiz</a></li>
+        <li class="nav-item"><a class="nav-link" href="montana.html">Montana</a></li>
+        <li class="nav-item"><a class="nav-link" href="capitals.html">Capitals Quiz</a></li>
       </ul>
     </div>
   </div>
@@ -43,7 +47,7 @@
 <header class="hero text-center" id="top">
   <div class="container">
     <h1 class="display-4 fw-bold">Taryn Searle</h1>
-    <p class="lead mb-4">Pre-Business student at Brigham Young University</p>
+    <p class="lead mb-4">Pre-Marketing student at Brigham Young University</p>
     <a href="#resume" class="btn btn-baby btn-lg">View R&eacute;sum&eacute;</a>
   </div>
 </header>
@@ -53,7 +57,7 @@
     <div class="row justify-content-center">
       <div class="col-lg-8 text-center">
         <h2 class="mb-4">About Me</h2>
-        <p class="fs-5">I'm a Pre-Business student at BYU, graduating in April 2029. I was valedictorian of my high school class and I have experience in social media work, including with the Tony Finau Foundation.</p>
+        <p class="fs-5">I'm a Pre-Marketing student at BYU from Hamilton, Montana. I enjoy social media, event planning and leadership, and I'm a sports and outdoors enthusiast. Scroll down for my r&eacute;sum&eacute;.</p>
       </div>
     </div>
   </div>
@@ -61,52 +65,89 @@
 
 <section id="resume" class="bg-soft">
   <div class="container">
-    <h2 class="text-center mb-5">R&eacute;sum&eacute;</h2>
+    <h2 class="text-center mb-4">R&eacute;sum&eacute;</h2>
     <div class="row justify-content-center">
       <div class="col-lg-9">
 
-        <h3 class="h4 border-bottom pb-2 mb-4">Education</h3>
-        <div class="timeline-item">
-          <h4 class="h5 mb-0">Brigham Young University</h4>
-          <p class="mb-1 text-muted">Pre-Business &middot; Expected graduation April 2029</p>
-        </div>
-        <div class="timeline-item">
-          <h4 class="h5 mb-0">High School Valedictorian</h4>
-          <p class="mb-1 text-muted">Graduated first in class</p>
-        </div>
-
-        <h3 class="h4 border-bottom pb-2 mb-4 mt-5">Experience</h3>
-        <div class="timeline-item">
-          <h4 class="h5 mb-0">Social Media Work</h4>
-          <p class="mb-1 text-muted">Tony Finau Foundation</p>
-          <!-- Add 2 to 3 bullet points here about what she did and any results -->
+        <h3 class="sec-title">Education</h3>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Brigham Young University</span><span class="meta">Provo, UT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Pre-Marketing Student</span><span class="meta">Sept 2023 &ndash; Current</span></div>
+          <ul>
+            <li>Member of BYU Marketing Association, Women in Finance, Women in Entrepreneurship</li>
+            <li>Proficient in Excel</li>
+          </ul>
         </div>
 
-      </div>
-    </div>
-  </div>
-</section>
+        <h3 class="sec-title">Experience</h3>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Hamilton High School Spirit</span><span class="meta">Hamilton, MT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Social Media Director</span><span class="meta">Sept 2022 &ndash; June 2023</span></div>
+          <ul>
+            <li>Lead school sport advertising and marketing functions</li>
+            <li>Created graphics, school merchandise, and social media content</li>
+            <li>Analyzed social media analytics to boost attendance and school environment</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Marcus Daly Memorial Hospital</span><span class="meta">Hamilton, MT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Board Member and Marketing / Non-Profit Management Intern</span><span class="meta">Sept 2023 &ndash; June 2023</span></div>
+          <ul>
+            <li>Assisted in the corporate and social responsibility sector of the marketing and communications team</li>
+            <li>Planned events for investors to fundraise for hospital equipment</li>
+            <li>Provided insights for the betterment of the hospital at the board meetings</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Bitterroot Valley Ballers</span><span class="meta">Hamilton, MT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Event Planner and Coach</span><span class="meta">July 2021, July 2022</span></div>
+          <ul>
+            <li>Created, promoted, and hosted a youth basketball camp</li>
+            <li>Coached 80 kids in developing skill</li>
+            <li>Coordinated and organized agenda and fundraiser finances</li>
+          </ul>
+        </div>
 
-<section id="skills">
-  <div class="container">
-    <h2 class="text-center mb-4">Skills</h2>
-    <div class="text-center">
-      <span class="badge skill-baby badge-skill">Social Media</span>
-      <span class="badge skill-baby badge-skill">Content Creation</span>
-      <span class="badge skill-baby badge-skill">Web Development (HTML, CSS)</span>
-      <!-- Add more skills here -->
-    </div>
-  </div>
-</section>
+        <h3 class="sec-title">Leadership &amp; Service</h3>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">The Church of Jesus Christ of Latter-day Saints</span><span class="meta">Temple Square, Salt Lake City, UT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Full Time Mission</span><span class="meta">August 2024 &ndash; December 2025</span></div>
+          <ul>
+            <li>Served in leadership positions sharing inspirational messages to all who sought them</li>
+            <li>Directed and trained fellow volunteers in their planning, teaching, and goal setting skills</li>
+            <li>Worked daily planning events, speaking publicly, and serving the local people</li>
+            <li>Maintained a weekly schedule of 80+ hours for duration</li>
+            <li>Lived, served, and taught people of all nationalities across the world in person and online</li>
+            <li>Created and operated social media account &ldquo;Finding Jesus Christ at Temple Square&rdquo;</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Youth Summit Jerusalem</span><span class="meta">Jerusalem, Israel</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Voluntary Representative</span><span class="meta">August 2022</span></div>
+          <ul>
+            <li>Engaged in service opportunities with local communities in the country of Israel</li>
+            <li>Participated in an immersive youth organization teaching and explaining the gospel of Jesus Christ of Latter-day Saints and learning from Jewish and Muslim youth</li>
+            <li>Experienced the geopolitical climate in Jerusalem with the responsibility to educate in my community</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="d-flex flex-wrap justify-content-between"><span class="org">Stake Youth Council</span><span class="meta">Hamilton, MT</span></div>
+          <div class="d-flex flex-wrap justify-content-between"><span class="role">Stake Young Woman Social Media Manager</span><span class="meta">Jan 2022 &ndash; May 2023</span></div>
+          <ul>
+            <li>Lead meetings to improve aspects of local young women stake attendance</li>
+            <li>Planned events in the organization's area</li>
+            <li>Organized and managed social media account</li>
+          </ul>
+        </div>
 
-<section id="honors" class="bg-soft">
-  <div class="container">
-    <h2 class="text-center mb-4">Honors</h2>
-    <div class="row justify-content-center">
-      <div class="col-lg-6">
-        <ul class="list-group">
-          <li class="list-group-item">High School Valedictorian</li>
+        <h3 class="sec-title">Awards, Skills &amp; Interests</h3>
+        <ul>
+          <li>Skilled in videography, social media, and leadership</li>
+          <li>Creative, organized, communicative, and energetic</li>
+          <li>Valedictorian, multi-sport All-State Athlete, All-State Choir</li>
+          <li>Avid sports and outdoors enthusiast, traveler, dog lover</li>
         </ul>
+
       </div>
     </div>
   </div>
