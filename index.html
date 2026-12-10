@@ -6,16 +6,20 @@
   <title>Montana | Where I'm From</title>
 <meta name="claude:search" content="A hand-styled personal page about Montana and the town of Hamilton, with a list of places to visit, a video and a data visualization. Baby blue color scheme.">
   <link rel="stylesheet" href="css/montana.css">
+  <style>
+    .site-nav { background: #89cff0; display: flex; justify-content: flex-end; gap: 28px; padding: 14px 28px; position: sticky; top: 0; z-index: 1000; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: bold; }
+    .site-nav a { color: #0f3a5c; text-decoration: none; font-size: 1.05rem; }
+    .site-nav a:hover { color: #08263d; }
+    .site-nav a.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  </style>
 </head>
 <body>
 
-  <div class="topbar">
+    <nav class="site-nav">
+    <a href="index.html" class="active">Montana</a>
     <a href="resume.html">R&eacute;sum&eacute;</a>
-    <a href="#hamilton">Hamilton</a>
-    <a href="#video">Video</a>
-    <a href="#data">Data</a>
     <a href="capitals.html">Capitals Quiz</a>
-  </div>
+  </nav>
 
   <div class="hero">
     <h1>Montana</h1>
