@@ -38,10 +38,18 @@
   .big { font-size:2.4rem; font-weight:bold; color:var(--deep); margin:6px 0; }
   .hidden { display:none; }
   @media (max-width:480px) { .opts { grid-template-columns:1fr; } }
+  .site-nav { background: #89cff0; display: flex; justify-content: flex-end; gap: 28px; padding: 14px 28px; position: sticky; top: 0; z-index: 1000; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: bold; }
+  .site-nav a { color: #0f3a5c; text-decoration: none; font-size: 1.05rem; }
+  .site-nav a:hover { color: #08263d; }
+  .site-nav a.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">&larr; Back to Montana</a><a href="resume.html">R&eacute;sum&eacute;</a></div>
+<nav class="site-nav">
+  <a href="index.html">Montana</a>
+  <a href="resume.html">R&eacute;sum&eacute;</a>
+  <a href="capitals.html" class="active">Capitals Quiz</a>
+</nav>
 <main>
   <h1>State Capitals Quiz</h1>
   <p class="sub">Ten questions, 15 seconds each.</p>
