@@ -24,24 +24,18 @@
   .entry .meta { color: #4a6b85; text-align: right; }
   .entry ul { margin: 6px 0 0; padding-left: 1.2rem; }
   @media (max-width: 576px) { .entry .meta { text-align: left; } }
+  .site-nav { background: #89cff0; display: flex; justify-content: flex-end; gap: 28px; padding: 14px 28px; position: sticky; top: 0; z-index: 1000; font-family: "Trebuchet MS", Arial, sans-serif; font-weight: bold; }
+  .site-nav a { color: #0f3a5c; text-decoration: none; font-size: 1.05rem; }
+  .site-nav a:hover { color: #08263d; }
+  .site-nav a.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-baby fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="#top">Taryn Searle</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="index.html">Montana</a></li>
-        <li class="nav-item"><a class="nav-link" href="capitals.html">Capitals Quiz</a></li>
-      </ul>
-    </div>
-  </div>
+<nav class="site-nav">
+  <a href="index.html">Montana</a>
+  <a href="resume.html" class="active">R&eacute;sum&eacute;</a>
+  <a href="capitals.html">Capitals Quiz</a>
 </nav>
 
 <header class="hero text-center" id="top">
